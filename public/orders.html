@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Orders — storePK</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+  <div class="section-title">My Orders</div>
+  <div id="orders-content"><p>Loading...</p></div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script>
+async function init() {
+  if (!Auth.isLoggedIn()) {
+    document.getElementById('orders-content').innerHTML = `
+      <div class="empty-state"><p>Please log in to view your orders.</p>
+      <a class="btn btn-primary" href="/login.html?redirect=/orders.html">Log In</a></div>`;
+    return;
+  }
+  const orders = await API.getOrders();
+  if (!orders.length) {
+    document.getElementById('orders-content').innerHTML = `<div class="empty-state"><p>You have no orders yet.</p><a class="btn btn-primary" href="/index.html">Start Shopping</a></div>`;
+    return;
+  }
+  document.getElementById('orders-content').innerHTML = orders.reverse().map(o => `
+    <div class="cart-item" style="grid-template-columns: 1fr auto auto;">
+      <div>
+        <div style="font-weight:700">Order #${o.id}</div>
+        <div style="font-size:12px;color:var(--muted)">${new Date(o.createdAt).toLocaleString()} — ${o.items.map(i => i.title + ' ×' + i.qty).join(', ')}</div>
+      </div>
+      <div class="badge badge-customer">${o.status}</div>
+      <div style="font-weight:700">${money(o.total)}</div>
+    </div>
+  `).join('');
+}
+init();
+</script>
+</body>
+</html>

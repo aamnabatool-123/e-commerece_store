@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>storePK — Online Shopping</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+<div id="category-nav"></div>
+
+<div class="container">
+  <div class="hero">
+    <h1 id="hero-title">Big Savings Sale 🎉</h1>
+    <p id="hero-sub">Shop electronics, fashion, home essentials and more — all in one place.</p>
+  </div>
+
+  <div class="cat-chips" id="cat-chips"></div>
+
+  <div class="section-title" id="grid-title">Featured Products</div>
+  <div class="product-grid" id="product-grid">
+    <p>Loading products...</p>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script>
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get('category');
+  const search = params.get('search');
+
+  const categories = await API.getCategories();
+  renderCategoryNav(categories);
+
+  document.getElementById('cat-chips').innerHTML = categories.map(c =>
+    `<a class="cat-chip" href="/index.html?category=${c.id}">${c.icon} ${c.name}</a>`
+  ).join('');
+
+  if (search) {
+    document.getElementById('grid-title').textContent = `Search results for "${search}"`;
+    document.getElementById('hero-title').textContent = 'Search Results';
+    document.getElementById('hero-sub').textContent = `Showing products matching "${search}"`;
+  } else if (category) {
+    const cat = categories.find(c => c.id === category);
+    document.getElementById('grid-title').textContent = cat ? cat.name : 'Products';
+    document.getElementById('hero-title').textContent = cat ? `${cat.icon} ${cat.name}` : 'Products';
+    document.getElementById('hero-sub').textContent = `Browse our best deals in ${cat ? cat.name : 'this category'}.`;
+  }
+
+  const products = await API.getProducts({ category: category || '', search: search || '' });
+  const grid = document.getElementById('product-grid');
+  if (!products.length) {
+    grid.innerHTML = '<div class="empty-state">No products found.</div>';
+    return;
+  }
+  grid.innerHTML = products.map(renderProductCard).join('');
+}
+
+function renderProductCard(p) {
+  return `
+    <a class="product-card" href="/product.html?id=${p.id}">
+      <img src="${p.image}" alt="${p.title}" loading="lazy" />
+      <div class="info">
+        <p class="product-title">${p.title}</p>
+        <div class="price-row">
+          <span class="price">${money(p.price)}</span>
+          ${p.discount ? `<span class="original-price">${money(p.originalPrice)}</span><span class="discount-badge">-${p.discount}%</span>` : ''}
+        </div>
+        <div class="meta-row">
+          <span>⭐ ${p.rating}</span>
+          <span>${p.sold} sold</span>
+        </div>
+      </div>
+    </a>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>

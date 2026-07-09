@@ -1,0 +1,204 @@
+{
+  "categories": [
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "icon": "📱"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion",
+      "icon": "👗"
+    },
+    {
+      "id": "home",
+      "name": "Home & Living",
+      "icon": "🛋️"
+    },
+    {
+      "id": "beauty",
+      "name": "Health & Beauty",
+      "icon": "💄"
+    },
+    {
+      "id": "groceries",
+      "name": "Groceries",
+      "icon": "🛒"
+    },
+    {
+      "id": "sports",
+      "name": "Sports & Outdoors",
+      "icon": "⚽"
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "title": "Wireless Bluetooth Earbuds",
+      "category": "electronics",
+      "price": 2499,
+      "originalPrice": 4999,
+      "discount": 50,
+      "rating": 4.5,
+      "sold": 1230,
+      "stock": 85,
+      "image": "https://picsum.photos/seed/earbuds/500/500",
+      "description": "High quality wireless earbuds with noise cancellation and 24-hour battery life via charging case."
+    },
+    {
+      "id": "p2",
+      "title": "Smart Watch Series 6",
+      "category": "electronics",
+      "price": 5999,
+      "originalPrice": 8999,
+      "discount": 33,
+      "rating": 4.3,
+      "sold": 856,
+      "stock": 42,
+      "image": "https://picsum.photos/seed/smartwatch/500/500",
+      "description": "Track your fitness, heart rate, and notifications on the go with this sleek smart watch."
+    },
+    {
+      "id": "p3",
+      "title": "Men's Casual Sneakers",
+      "category": "fashion",
+      "price": 1899,
+      "originalPrice": 2999,
+      "discount": 37,
+      "rating": 4.6,
+      "sold": 2100,
+      "stock": 120,
+      "image": "https://picsum.photos/seed/sneakers/500/500",
+      "description": "Comfortable everyday sneakers made from breathable material, available in multiple sizes."
+    },
+    {
+      "id": "p4",
+      "title": "Women's Summer Dress",
+      "category": "fashion",
+      "price": 1299,
+      "originalPrice": 1999,
+      "discount": 35,
+      "rating": 4.4,
+      "sold": 970,
+      "stock": 65,
+      "image": "https://picsum.photos/seed/dress/500/500",
+      "description": "Light and breezy summer dress, perfect for casual outings."
+    },
+    {
+      "id": "p5",
+      "title": "Non-Stick Cookware Set (10pc)",
+      "category": "home",
+      "price": 4599,
+      "originalPrice": 6999,
+      "discount": 34,
+      "rating": 4.7,
+      "sold": 540,
+      "stock": 30,
+      "image": "https://picsum.photos/seed/cookware/500/500",
+      "description": "Complete 10-piece non-stick cookware set for all your kitchen needs."
+    },
+    {
+      "id": "p6",
+      "title": "LED Desk Lamp",
+      "category": "home",
+      "price": 899,
+      "originalPrice": 1499,
+      "discount": 40,
+      "rating": 4.2,
+      "sold": 430,
+      "stock": 90,
+      "image": "https://picsum.photos/seed/lamp/500/500",
+      "description": "Adjustable brightness LED desk lamp with USB charging port."
+    },
+    {
+      "id": "p7",
+      "title": "Organic Face Serum",
+      "category": "beauty",
+      "price": 1199,
+      "originalPrice": 1799,
+      "discount": 33,
+      "rating": 4.8,
+      "sold": 1560,
+      "stock": 200,
+      "image": "https://picsum.photos/seed/serum/500/500",
+      "description": "Vitamin C face serum for brighter, healthier looking skin."
+    },
+    {
+      "id": "p8",
+      "title": "Electric Hair Trimmer",
+      "category": "beauty",
+      "price": 1599,
+      "originalPrice": 2499,
+      "discount": 36,
+      "rating": 4.3,
+      "sold": 680,
+      "stock": 55,
+      "image": "https://picsum.photos/seed/trimmer/500/500",
+      "description": "Rechargeable hair and beard trimmer with multiple length settings."
+    },
+    {
+      "id": "p9",
+      "title": "Basmati Rice 5kg",
+      "category": "groceries",
+      "price": 1450,
+      "originalPrice": 1650,
+      "discount": 12,
+      "rating": 4.6,
+      "sold": 3200,
+      "stock": 300,
+      "image": "https://picsum.photos/seed/rice/500/500",
+      "description": "Premium quality long-grain basmati rice, 5kg pack."
+    },
+    {
+      "id": "p10",
+      "title": "Extra Virgin Olive Oil 1L",
+      "category": "groceries",
+      "price": 1899,
+      "originalPrice": 2299,
+      "discount": 17,
+      "rating": 4.7,
+      "sold": 1100,
+      "stock": 150,
+      "image": "https://picsum.photos/seed/oliveoil/500/500",
+      "description": "Cold-pressed extra virgin olive oil, imported, 1 litre bottle."
+    },
+    {
+      "id": "p11",
+      "title": "Yoga Mat with Carry Strap",
+      "category": "sports",
+      "price": 999,
+      "originalPrice": 1599,
+      "discount": 38,
+      "rating": 4.5,
+      "sold": 890,
+      "stock": 110,
+      "image": "https://picsum.photos/seed/yogamat/500/500",
+      "description": "Non-slip yoga mat, 6mm thick, includes carry strap."
+    },
+    {
+      "id": "p12",
+      "title": "Adjustable Dumbbell Set",
+      "category": "sports",
+      "price": 6999,
+      "originalPrice": 9999,
+      "discount": 30,
+      "rating": 4.4,
+      "sold": 320,
+      "stock": 25,
+      "image": "https://picsum.photos/seed/dumbbell/500/500",
+      "description": "Space-saving adjustable dumbbell set, 2.5kg to 20kg per hand."
+    }
+  ],
+  "users": [
+    {
+      "id": "admin1",
+      "name": "Store Admin",
+      "email": "admin@store.com",
+      "passwordHash": "3a22c9110c947b115aea7148a10098c6122c8d4e1483c262888132b0eed589bb193b701f2d027565339f63507ba273050f93ada3dce496757decb52a7d78856e",
+      "role": "admin",
+      "salt": "8f24e1aca171e2da88b49e62697b9db5"
+    }
+  ],
+  "orders": [],
+  "tokens": {}
+}

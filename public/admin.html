@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard — storePK</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="container">
+  <div class="section-title">Admin Dashboard</div>
+  <div id="admin-gate"></div>
+  <div id="admin-content" style="display:none">
+
+    <div class="form-card" style="max-width:600px; margin:0 0 24px">
+      <h2 id="form-title">Add New Product</h2>
+      <form id="product-form">
+        <input type="hidden" name="id" />
+        <div class="form-group"><label>Title</label><input name="title" required /></div>
+        <div class="form-group"><label>Category</label>
+          <select name="category" id="category-select" required></select>
+        </div>
+        <div class="form-group"><label>Price (Rs.)</label><input name="price" type="number" required /></div>
+        <div class="form-group"><label>Original Price (Rs.)</label><input name="originalPrice" type="number" /></div>
+        <div class="form-group"><label>Discount %</label><input name="discount" type="number" /></div>
+        <div class="form-group"><label>Stock</label><input name="stock" type="number" required /></div>
+        <div class="form-group"><label>Image URL</label><input name="image" placeholder="https://..." /></div>
+        <div class="form-group"><label>Description</label><textarea name="description" rows="3"></textarea></div>
+        <p id="form-msg" class="success-msg"></p>
+        <button class="btn btn-primary" type="submit" id="submit-btn">Add Product</button>
+        <button class="btn btn-outline" type="button" id="cancel-edit" style="display:none">Cancel</button>
+      </form>
+    </div>
+
+    <div class="section-title">All Products</div>
+    <table class="admin-table">
+      <thead><tr><th></th><th>Title</th><th>Category</th><th>Price</th><th>Stock</th><th>Sold</th><th></th></tr></thead>
+      <tbody id="product-rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script>
+let categories = [];
+let editingId = null;
+
+async function init() {
+  const user = Auth.getUser();
+  if (!user || user.role !== 'admin') {
+    document.getElementById('admin-gate').innerHTML = `
+      <div class="empty-state"><p>Admin access only.</p><a class="btn btn-primary" href="/login.html?redirect=/admin.html">Log In as Admin</a></div>`;
+    return;
+  }
+  document.getElementById('admin-content').style.display = 'block';
+
+  categories = await API.getCategories();
+  document.getElementById('category-select').innerHTML = categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+  await loadProducts();
+
+  document.getElementById('product-form').addEventListener('submit', onSubmit);
+  document.getElementById('cancel-edit').addEventListener('click', resetForm);
+}
+
+async function loadProducts() {
+  const products = await API.getProducts();
+  document.getElementById('product-rows').innerHTML = products.map(p => `
+    <tr>
+      <td><img src="${p.image}" /></td>
+      <td>${p.title}</td>
+      <td>${p.category}</td>
+      <td>${money(p.price)}</td>
+      <td>${p.stock}</td>
+      <td>${p.sold}</td>
+      <td>
+        <button class="btn btn-outline btn-sm" onclick='editProduct(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Edit</button>
+        <button class="btn btn-sm" style="background:#ffe0e0;color:#c00" onclick="deleteProduct('${p.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function editProduct(p) {
+  editingId = p.id;
+  const form = document.getElementById('product-form');
+  form.title.value = p.title;
+  form.category.value = p.category;
+  form.price.value = p.price;
+  form.originalPrice.value = p.originalPrice;
+  form.discount.value = p.discount;
+  form.stock.value = p.stock;
+  form.image.value = p.image;
+  form.description.value = p.description;
+  document.getElementById('form-title').textContent = 'Edit Product';
+  document.getElementById('submit-btn').textContent = 'Save Changes';
+  document.getElementById('cancel-edit').style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  editingId = null;
+  document.getElementById('product-form').reset();
+  document.getElementById('form-title').textContent = 'Add New Product';
+  document.getElementById('submit-btn').textContent = 'Add Product';
+  document.getElementById('cancel-edit').style.display = 'none';
+}
+
+async function onSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    title: form.title.value,
+    category: form.category.value,
+    price: form.price.value,
+    originalPrice: form.originalPrice.value,
+    discount: form.discount.value,
+    stock: form.stock.value,
+    image: form.image.value,
+    description: form.description.value
+  };
+  try {
+    if (editingId) {
+      await API.updateProduct(editingId, data);
+      document.getElementById('form-msg').textContent = 'Product updated!';
+    } else {
+      await API.createProduct(data);
+      document.getElementById('form-msg').textContent = 'Product added!';
+    }
+    resetForm();
+    await loadProducts();
+    setTimeout(() => document.getElementById('form-msg').textContent = '', 2000);
+  } catch (err) {
+    document.getElementById('form-msg').textContent = err.message;
+  }
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  await API.deleteProduct(id);
+  await loadProducts();
+}
+
+init();
+</script>
+</body>
+</html>

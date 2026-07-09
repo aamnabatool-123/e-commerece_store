@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product — storePK</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="site-header"></div>
+<div id="category-nav"></div>
+
+<div class="container" id="content">
+  <p>Loading product...</p>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="/js/common.js"></script>
+<script>
+let currentProduct = null;
+
+async function init() {
+  const categories = await API.getCategories();
+  renderCategoryNav(categories);
+
+  const id = new URLSearchParams(window.location.search).get('id');
+  if (!id) { document.getElementById('content').innerHTML = '<p>Product not found.</p>'; return; }
+
+  try {
+    currentProduct = await API.getProduct(id);
+  } catch (e) {
+    document.getElementById('content').innerHTML = '<p>Product not found.</p>';
+    return;
+  }
+
+  const p = currentProduct;
+  document.title = p.title + ' — storePK';
+  document.getElementById('content').innerHTML = `
+    <div class="product-detail">
+      <img src="${p.image}" alt="${p.title}" />
+      <div>
+        <h1 class="pd-title">${p.title}</h1>
+        <div class="pd-rating">⭐ ${p.rating} rating &nbsp;|&nbsp; ${p.sold} sold &nbsp;|&nbsp; ${p.stock} in stock</div>
+        <div class="pd-price-box">
+          <span class="price">${money(p.price)}</span>
+          ${p.discount ? ` <span class="original-price">${money(p.originalPrice)}</span> <span class="discount-badge">-${p.discount}%</span>` : ''}
+        </div>
+        <p>${p.description}</p>
+        <div class="qty-selector">
+          <button onclick="changeQty(-1)">−</button>
+          <input id="qty" type="text" value="1" readonly />
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-outline" onclick="addToCart()">Add to Cart</button>
+          <button class="btn btn-primary" onclick="buyNow()">Buy Now</button>
+        </div>
+        <p id="add-msg" class="success-msg"></p>
+      </div>
+    </div>
+  `;
+}
+
+function changeQty(delta) {
+  const input = document.getElementById('qty');
+  const val = Math.max(1, parseInt(input.value) + delta);
+  input.value = val;
+}
+
+function addToCart() {
+  const qty = parseInt(document.getElementById('qty').value);
+  Cart.add(currentProduct.id, qty);
+  document.getElementById('add-msg').textContent = 'Added to cart!';
+  setTimeout(() => document.getElementById('add-msg').textContent = '', 2000);
+}
+
+function buyNow() {
+  const qty = parseInt(document.getElementById('qty').value);
+  Cart.add(currentProduct.id, qty);
+  window.location.href = '/cart.html';
+}
+
+init();
+</script>
+</body>
+</html>
